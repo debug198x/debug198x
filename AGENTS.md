@@ -4,8 +4,8 @@
 
 The Debug198x cross-CPU debug-info format: an NDJSON sidecar carrying a
 line↔address map, symbols, sections, and address-space qualifiers. See
-the umbrella's project context (private; not part of this repository) for
-umbrella context and cross-project rules.
+the 198x family's shared project context (private; not part of this repository) for
+family-wide context and cross-project rules.
 
 ## What this is
 
@@ -21,7 +21,7 @@ User-facing overview is in [`README.md`](README.md).
 Asm198x writes the format and Emu198x reads it, so neither end can own it
 without making the other depend on a toolchain it does not need. It graduated
 out of Asm198x under the same rule as a Format198x crate — see
-the umbrella's decision *A format graduates out of the project that first needed it* (private).
+the 198x family's decision *A format graduates out of the project that first needed it* (private).
 That independence is the constraint to protect: the crate depends on `serde` and
 `serde_json` and nothing else, and a change that would pull either end's
 concerns into the format is the change to argue about.
@@ -47,4 +47,4 @@ reader does with an old one.
 ## Naming
 
 `debug198x`, org-prefixed like every published crate in the family. See
-the umbrella's decision *Published crates carry their org as a prefix* (private).
+the 198x family's decision *Published crates carry their org as a prefix* (private).
