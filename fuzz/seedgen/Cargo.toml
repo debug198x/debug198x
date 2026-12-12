@@ -1,0 +1,11 @@
+[package]
+name = "debug198x-seedgen"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+# The crate's own types and writer build every seed, and its reader checks
+# each one: seeds come from the format itself, never from real sidecars.
+[dependencies]
+debug198x = { path = "../../crates/debug198x" }
+serde_json = "1"
