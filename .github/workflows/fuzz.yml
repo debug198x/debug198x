@@ -1,0 +1,31 @@
+name: Fuzz
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+# A new push supersedes a pull request's or main's replay, but the daily run
+# (schedule or a manual dispatch) has its own group, so a merge to main
+# while it fuzzes does not cancel it before its corpus is saved.
+concurrency:
+  group: fuzz-${{ github.event_name == 'schedule' && 'daily' || github.event_name == 'workflow_dispatch' && 'daily' || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && github.event_name != 'workflow_dispatch' }}
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    name: Fuzz
+    uses: stevehill1981/198x-workflows/.github/workflows/rust-fuzz.yml@v1
+    with:
+      seed-command: cd fuzz && cargo run --locked -p debug198x-seedgen
+      max-len: 16384
+    permissions:
+      contents: read
+      issues: write
+      actions: write
