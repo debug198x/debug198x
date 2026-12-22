@@ -773,6 +773,25 @@ mod tests {
         );
     }
 
+    /// A number inside an unknown shape comes back exactly. `serde_json`'s
+    /// default parser can be out in the last digit; `float_roundtrip` is not.
+    #[test]
+    fn a_number_in_an_unknown_space_keeps_its_last_digit() {
+        let line = concat!(
+            r#"{"t":"symbol","name":"here","kind":"label","section":0,"offset":4,"#,
+            r#""space":4.272663310143976e-306}"#,
+        );
+        let info = DebugInfo::read(line).expect("an unknown space shape loads");
+        let SymbolKind::Label { space, .. } = &info.symbols[0].kind else {
+            panic!("expected a label");
+        };
+        let Some(Space::Unknown(raw)) = space else {
+            panic!("expected the catch-all, got {space:?}");
+        };
+        assert_eq!(raw.as_f64(), Some(4.272_663_310_143_976e-306));
+        assert_eq!(DebugInfo::read(&info.to_ndjson()).unwrap(), info);
+    }
+
     /// The `bank` shape was specified in draft and withdrawn before the freeze,
     /// having never been emitted, fixtured, or read. A file that still carries
     /// one must keep loading: it lands in the catch-all like any other shape this
