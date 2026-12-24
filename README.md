@@ -60,4 +60,5 @@ recorded that project's releases rather than changes to this format.
 
 ## Licence
 
-GPL-2.0-or-later. See [`LICENSE`](LICENSE).
+MIT or Apache-2.0, whichever you prefer. [`docs/provenance.md`](docs/provenance.md)
+says how we checked the code.
